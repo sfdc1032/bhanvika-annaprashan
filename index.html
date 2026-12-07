@@ -1,0 +1,943 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7b344b">
+  <meta name="description" content="Join us to celebrate Bhanvika's Annaprashan — 16 December 2026, 7 PM onwards.">
+  <meta property="og:title" content="Bhanvika's Annaprashan | 16 December 2026">
+  <meta property="og:description" content="With the blessings of Shri Manoj Keshri & Family, join us for Bhanvika's Annaprashan.">
+  <meta property="og:image" content="https://sfdc1032.github.io/bhanvika-annaprashan/assets/bhanvika.jpg">
+  <meta property="og:type" content="website">
+  <title>Bhanvika's Annaprashan | 16 December 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Hind:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --wine:#78364d;
+      --wine-dark:#4c2637;
+      --rose:#d99aa7;
+      --blush:#f8e9e8;
+      --ivory:#fffaf2;
+      --gold:#b58a4a;
+      --ink:#49343a;
+      --muted:#806d70;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      background:var(--ivory);
+      color:var(--ink);
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    button,a { font:inherit; }
+    button { cursor:pointer; }
+    .serif { font-family:'Playfair Display',serif; }
+    .hindi { font-family:'Hind',sans-serif; }
+
+    .cover {
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:28px 18px;
+      position:relative;
+      overflow:hidden;
+      background:radial-gradient(ellipse at 50% 35%,#fffaf4 0,#f8e8e8 65%,#eed3d4 100%);
+    }
+
+    .cover:before,.cover:after {
+      content:'❀';
+      position:absolute;
+      color:#bd8b66;
+      opacity:.35;
+      font-size:clamp(100px,25vw,240px);
+      line-height:1;
+    }
+
+    .cover:before {
+      top:-25px;
+      left:-35px;
+      transform:rotate(-25deg);
+    }
+
+    .cover:after {
+      right:-35px;
+      bottom:-40px;
+      transform:rotate(25deg);
+    }
+
+    .cover-card {
+      width:min(100%,430px);
+      text-align:center;
+      padding:42px 25px 36px;
+      border:1px solid #c6a16a;
+      outline:1px solid #c6a16a;
+      outline-offset:6px;
+      background:rgba(255,250,242,.88);
+      box-shadow:0 18px 55px #71364b20;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow {
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-size:12px;
+    }
+
+    .om {
+      font-size:30px;
+      color:var(--gold);
+      margin:9px 0;
+    }
+
+    .cover h1 {
+      font:500 clamp(38px,10vw,58px)/1.02 'Playfair Display',serif;
+      color:var(--wine);
+      margin:12px 0;
+    }
+
+    .cover p {
+      font-size:21px;
+      margin:10px 0;
+      color:var(--muted);
+    }
+
+    .seal {
+      width:78px;
+      height:78px;
+      border-radius:50%;
+      margin:25px auto 17px;
+      display:grid;
+      place-items:center;
+      background:var(--wine);
+      color:#f9e8c6;
+      border:3px double #d7b77b;
+      font-size:31px;
+      box-shadow:0 5px 15px #5b26352b;
+    }
+
+    .open-btn,.action {
+      border:0;
+      border-radius:999px;
+      padding:13px 24px;
+      background:var(--wine);
+      color:white;
+      letter-spacing:.04em;
+      box-shadow:0 7px 18px #78364d35;
+      transition:transform .2s,background .2s;
+    }
+
+    .open-btn:hover,.action:hover {
+      transform:translateY(-2px);
+      background:var(--wine-dark);
+    }
+
+    .small-note {
+      font-size:14px!important;
+      color:#9a7a70!important;
+      margin-top:17px!important;
+    }
+
+    #invitation { display:none; }
+    .show #invitation {
+      display:block;
+      animation:fadeIn .8s ease both;
+    }
+    .show .cover { display:none; }
+
+    @keyframes fadeIn {
+      from { opacity:0;transform:translateY(12px); }
+      to { opacity:1;transform:none; }
+    }
+
+    .topbar {
+      position:sticky;
+      top:0;
+      z-index:5;
+      display:flex;
+      justify-content:flex-end;
+      padding:10px 14px;
+      background:#fffaf2eF;
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid #ead9c8;
+    }
+
+    .lang {
+      border:1px solid #c7a36f;
+      border-radius:30px;
+      background:transparent;
+      color:var(--wine);
+      padding:7px 13px;
+      font:500 13px 'Hind',sans-serif;
+    }
+
+    .hero {
+      padding:48px 18px 36px;
+      text-align:center;
+      background:linear-gradient(180deg,#f7e6e6 0%,var(--ivory) 100%);
+    }
+
+    .ornament {
+      color:var(--gold);
+      font-size:25px;
+      letter-spacing:8px;
+    }
+
+    .hero h2 {
+      font:500 clamp(38px,9vw,58px)/1.08 'Playfair Display',serif;
+      color:var(--wine);
+      margin:10px 0;
+    }
+
+    .subtitle {
+      font-size:22px;
+      color:#8e6570;
+      margin:8px 0 22px;
+    }
+
+    .photo-frame {
+      width:min(78vw,340px);
+      aspect-ratio:4/5;
+      margin:0 auto 22px;
+      padding:8px;
+      background:#fff;
+      border:1px solid #c7a36f;
+      box-shadow:0 12px 32px #60364a24;
+      position:relative;
+    }
+
+    .photo-frame:before {
+      content:'';
+      position:absolute;
+      inset:4px;
+      border:1px solid #e5c995;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .photo-frame img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center 38%;
+      display:block;
+    }
+
+    .hero .intro {
+      max-width:550px;
+      margin:0 auto;
+      font-size:21px;
+      line-height:1.5;
+    }
+
+    .family-host {
+      margin:25px auto 10px;
+      line-height:1.65;
+      color:var(--wine);
+    }
+
+    .family-host .host-label {
+      display:block;
+      font:16px 'Hind',sans-serif;
+      color:#8e6570;
+    }
+
+    .family-host .host-name {
+      display:block;
+      font:600 25px 'Playfair Display',serif;
+      margin:5px 0;
+    }
+
+    .family-host .parents-label {
+      display:block;
+      font:16px 'Hind',sans-serif;
+      color:#8e6570;
+      margin-top:5px;
+    }
+
+    .family-host .parents-name {
+      display:block;
+      font:500 23px 'Playfair Display',serif;
+      margin-top:8px;
+    }
+
+    .section {
+      padding:42px 18px;
+      text-align:center;
+      max-width:720px;
+      margin:auto;
+    }
+
+    .section h3 {
+      font:500 30px 'Playfair Display',serif;
+      color:var(--wine);
+      margin:0 0 9px;
+    }
+
+    .section p {
+      font-size:20px;
+      line-height:1.5;
+      margin:8px auto;
+    }
+
+    .scratch-wrap {
+      width:min(100%,390px);
+      margin:22px auto 0;
+      position:relative;
+      border:1px solid #c6a16a;
+      padding:13px;
+      background:#fff7ed;
+    }
+
+    .scratch-under {
+      min-height:110px;
+      display:grid;
+      place-content:center;
+      background:linear-gradient(135deg,#fff9ee,#f5e0dc);
+      color:var(--wine);
+    }
+
+    .scratch-under strong {
+      font:600 33px 'Playfair Display',serif;
+    }
+
+    .scratch-under span { font-size:19px; }
+
+    .scratch-wrap canvas {
+      position:absolute;
+      inset:13px;
+      width:calc(100% - 26px);
+      height:calc(100% - 26px);
+      touch-action:none;
+      cursor:crosshair;
+    }
+
+    .hint {
+      font-size:15px!important;
+      color:var(--muted);
+    }
+
+    .countdown {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:9px;
+      max-width:440px;
+      margin:22px auto 0;
+    }
+
+    .timebox {
+      padding:13px 5px;
+      background:#fff;
+      border:1px solid #ead7c5;
+    }
+
+    .timebox b {
+      display:block;
+      font:600 29px 'Playfair Display',serif;
+      color:var(--wine);
+    }
+
+    .timebox span {
+      font:12px 'Hind',sans-serif;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+
+    .details {
+      background:#f6e8e4;
+      border-top:1px solid #ead4c8;
+      border-bottom:1px solid #ead4c8;
+    }
+
+    .detail-card {
+      max-width:500px;
+      margin:20px auto 0;
+      padding:24px 18px;
+      background:#fffaf4;
+      border:1px solid #d8bd91;
+      box-shadow:0 8px 24px #5a2c3910;
+    }
+
+    .detail-label {
+      font:12px 'Hind',sans-serif;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      color:var(--gold);
+      margin-top:15px;
+    }
+
+    .detail-value {
+      font-size:23px;
+      color:var(--wine);
+      margin:4px 0;
+    }
+
+    .detail-address {
+      font-size:18px!important;
+      color:var(--muted);
+    }
+
+    .actions {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:10px;
+      margin-top:19px;
+    }
+
+    .action.secondary {
+      background:transparent;
+      border:1px solid var(--wine);
+      color:var(--wine);
+      box-shadow:none;
+    }
+
+    .closing {
+      padding:46px 18px 55px;
+      text-align:center;
+      background:var(--wine);
+      color:#fff4e5;
+    }
+
+    .closing .ornament { color:#e5c58f; }
+
+    .closing h3 {
+      font:500 32px 'Playfair Display',serif;
+      margin:13px 0;
+    }
+
+    .closing p {
+      font-size:20px;
+      line-height:1.5;
+      margin:7px;
+    }
+
+    .footer {
+      font:12px 'Hind',sans-serif;
+      opacity:.7;
+      margin-top:25px!important;
+    }
+
+    .music-btn {
+      display:none;
+      position:fixed;
+      right:15px;
+      bottom:16px;
+      z-index:6;
+      border:0;
+      border-radius:50%;
+      width:48px;
+      height:48px;
+      background:var(--wine);
+      color:#fff;
+      font-size:19px;
+      box-shadow:0 4px 18px #0002;
+    }
+
+    .music-btn.ready { display:block; }
+
+    @media(min-width:700px) {
+      .hero { padding-top:65px; }
+      .section { padding-top:55px;padding-bottom:55px; }
+      .cover-card { padding:55px 38px; }
+    }
+
+    @media(max-width:380px) {
+      .countdown { gap:5px; }
+      .timebox { padding:10px 2px; }
+      .timebox b { font-size:24px; }
+      .timebox span { font-size:10px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*:before,*:after {
+        scroll-behavior:auto!important;
+        animation:none!important;
+        transition:none!important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main id="app">
+
+  <section class="cover" aria-label="Invitation envelope">
+    <div class="cover-card">
+      <div class="eyebrow" data-en="A little celebration of love" data-hi="प्रेम और खुशियों का उत्सव">A little celebration of love</div>
+      <div class="om">ॐ</div>
+
+      <p class="hindi" data-en="You are warmly invited to" data-hi="सादर आमंत्रित हैं">You are warmly invited to</p>
+
+      <h1>Bhanvika's<br>Annaprashan</h1>
+
+      <p class="hindi" data-en="The First Taste of Rice" data-hi="अन्नप्राशन संस्कार">The First Taste of Rice</p>
+
+      <div class="seal">❀</div>
+
+      <button class="open-btn" id="openInvite">
+        <span data-en="Open Invitation ✨" data-hi="निमंत्रण खोलें ✨">Open Invitation ✨</span>
+      </button>
+
+      <p class="small-note hindi"
+         data-en="A special day made sweeter with your blessings"
+         data-hi="आपके आशीर्वाद से यह दिन और भी खास बनेगा">
+        A special day made sweeter with your blessings
+      </p>
+    </div>
+  </section>
+
+  <div id="invitation">
+
+    <div class="topbar">
+      <button class="lang" id="langToggle" aria-label="Switch language">
+        हिन्दी में देखें
+      </button>
+    </div>
+
+    <section class="hero">
+      <div class="ornament">✧ ❀ ✧</div>
+
+      <p class="eyebrow"
+         data-en="With the blessings of our family"
+         data-hi="परिवार के आशीर्वाद से">
+        With the blessings of our family
+      </p>
+
+      <h2>Bhanvika</h2>
+
+      <div class="subtitle"
+           data-en="Annaprashan Ceremony"
+           data-hi="अन्नप्राशन समारोह">
+        Annaprashan Ceremony
+      </div>
+
+      <div class="photo-frame">
+        <img src="../assets/bhanvika.jpg"
+             alt="Bhanvika smiling in a white outfit and yellow cap">
+      </div>
+
+      <p class="intro hindi"
+         data-en="Our little one is ready for her first taste of rice! Please join us as we celebrate this beautiful milestone. Your presence and blessings will make the occasion truly special."
+         data-hi="हमारी नन्ही परी के जीवन का एक प्यारा पड़ाव—उसका पहला अन्नप्राशन! इस शुभ अवसर पर आप सपरिवार पधारें और अपना स्नेह एवं आशीर्वाद देकर हमारी खुशियों को और बढ़ाएँ।">
+        Our little one is ready for her first taste of rice! Please join us as we celebrate this beautiful milestone. Your presence and blessings will make the occasion truly special.
+      </p>
+
+      <div class="family-host">
+        <span class="host-label hindi"
+              data-en="With the blessings of our family"
+              data-hi="परिवार के आशीर्वाद से">
+          With the blessings of our family
+        </span>
+
+        <span class="host-name"
+              data-en="Shri Manoj Keshri & Family"
+              data-hi="श्री मनोज केशरी एवं परिवार">
+          Shri Manoj Keshri &amp; Family
+        </span>
+
+        <span class="parents-label hindi"
+              data-en="With love,"
+              data-hi="सप्रेम,">
+          With love,
+        </span>
+
+        <span class="parents-name"
+              data-en="Bhawna & Ankit"
+              data-hi="भवना एवं अंकित">
+          Bhawna &amp; Ankit
+        </span>
+
+        <span class="parents-label hindi"
+              data-en="Proud Parents of Bhanvika"
+              data-hi="भान्विका के गौरवान्वित माता-पिता">
+          Proud Parents of Bhanvika
+        </span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="ornament">✧ ❀ ✧</div>
+
+      <h3 data-en="A little surprise" data-hi="एक छोटा-सा सरप्राइज़">
+        A little surprise
+      </h3>
+
+      <p class="hindi"
+         data-en="Gently scratch below to reveal the special day"
+         data-hi="शुभ दिन देखने के लिए नीचे हल्के से स्क्रैच करें">
+        Gently scratch below to reveal the special day
+      </p>
+
+      <div class="scratch-wrap">
+        <div class="scratch-under">
+          <span data-en="Save the date" data-hi="शुभ तिथि">Save the date</span>
+          <strong data-en="16 December 2026" data-hi="16 दिसंबर 2026">16 December 2026</strong>
+          <span data-en="7:00 PM onwards" data-hi="शाम 7:00 बजे से">7:00 PM onwards</span>
+        </div>
+        <canvas id="scratch" aria-label="Scratch to reveal the date"></canvas>
+      </div>
+
+      <p class="hint"
+         data-en="Use your finger to gently scratch the golden layer"
+         data-hi="अपनी उंगली से सुनहरी परत को हल्के से हटाएँ">
+        Use your finger to gently scratch the golden layer
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="ornament">✧ ❀ ✧</div>
+
+      <h3 data-en="The celebration begins in" data-hi="समारोह शुरू होने में शेष समय">
+        The celebration begins in
+      </h3>
+
+      <div class="countdown" aria-live="polite">
+        <div class="timebox">
+          <b id="days">--</b>
+          <span data-en="Days" data-hi="दिन">Days</span>
+        </div>
+        <div class="timebox">
+          <b id="hours">--</b>
+          <span data-en="Hours" data-hi="घंटे">Hours</span>
+        </div>
+        <div class="timebox">
+          <b id="minutes">--</b>
+          <span data-en="Minutes" data-hi="मिनट">Minutes</span>
+        </div>
+        <div class="timebox">
+          <b id="seconds">--</b>
+          <span data-en="Seconds" data-hi="सेकंड">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details">
+      <div class="ornament">✧ ❀ ✧</div>
+
+      <h3 data-en="Join us for the celebration" data-hi="इस शुभ अवसर पर पधारें">
+        Join us for the celebration
+      </h3>
+
+      <div class="detail-card">
+
+        <div class="detail-label" data-en="Date" data-hi="दिनांक">Date</div>
+        <div class="detail-value"
+             data-en="Wednesday, 16 December 2026"
+             data-hi="बुधवार, 16 दिसंबर 2026">
+          Wednesday, 16 December 2026
+        </div>
+
+        <div class="detail-label" data-en="Time" data-hi="समय">Time</div>
+        <div class="detail-value"
+             data-en="7:00 PM onwards"
+             data-hi="शाम 7:00 बजे से">
+          7:00 PM onwards
+        </div>
+
+        <div class="detail-label" data-en="Venue" data-hi="स्थान">Venue</div>
+        <div class="detail-value"
+             data-en="Sai Mandapam Vivah Bhawan"
+             data-hi="साई मंडपम विवाह भवन">
+          Sai Mandapam Vivah Bhawan
+        </div>
+
+        <p class="detail-address hindi"
+           data-en="Near Jogsar Thana, beside Mangalam Cement Hardware"
+           data-hi="जोगसर थाना के पास, मंगलम सीमेंट हार्डवेयर के बगल में">
+          Near Jogsar Thana, beside Mangalam Cement Hardware
+        </p>
+
+        <div class="actions">
+          <a class="action"
+             href="https://www.google.com/maps/search/?api=1&query=Sai+Mandapam+Vivah+Bhawan+Near+Jogsar+Thana+Beside+Mangalam+Cement+Hardware"
+             target="_blank"
+             rel="noopener"
+             data-en="Get Directions ↗"
+             data-hi="रास्ता देखें ↗">
+            Get Directions ↗
+          </a>
+
+          <button class="action secondary"
+                  id="calendarBtn"
+                  data-en="Add to Calendar +"
+                  data-hi="कैलेंडर में जोड़ें +">
+            Add to Calendar +
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="ornament">❀ ✧ ❀</div>
+
+      <h3 class="hindi"
+          data-en="Your blessings are our greatest gift"
+          data-hi="आपका आशीर्वाद ही हमारा सबसे अनमोल उपहार है">
+        Your blessings are our greatest gift
+      </h3>
+
+      <p class="hindi"
+         data-en="We look forward to celebrating this joyful occasion with you."
+         data-hi="हमें इस शुभ अवसर पर आपसे मिलने और साथ खुशियाँ मनाने की प्रतीक्षा रहेगी।">
+        We look forward to celebrating this joyful occasion with you.
+      </p>
+
+      <p style="font:500 25px 'Playfair Display',serif;margin-top:22px"
+         data-en="With love, Bhawna & Ankit"
+         data-hi="सप्रेम, भवना एवं अंकित">
+        With love, Bhawna &amp; Ankit
+      </p>
+
+      <p class="footer"
+         data-en="Made with love for Bhanvika's special day"
+         data-hi="भान्विका के इस खास दिन के लिए स्नेहपूर्वक">
+        Made with love for Bhanvika's special day
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<audio id="bgMusic" src="../assets/music.mp3" loop preload="none"></audio>
+<button class="music-btn" id="musicBtn" aria-label="Play background music">♫</button>
+
+<script>
+  // CHANGE THIS SETTING FOR EACH VERSION:
+  // English page = 'en'
+  // Hindi page   = 'hi'
+  const DEFAULT_LANG = 'en';
+
+  const app = document.getElementById('app');
+  const langToggle = document.getElementById('langToggle');
+  let currentLang = DEFAULT_LANG;
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+
+    document.querySelectorAll('[data-en][data-hi]').forEach(el => {
+      el.textContent = el.dataset[lang];
+    });
+
+    langToggle.textContent =
+      lang === 'en' ? 'हिन्दी में देखें' : 'View in English';
+
+    document.documentElement.lang = lang;
+  }
+
+  applyLanguage(DEFAULT_LANG);
+
+  langToggle.addEventListener('click', () => {
+    applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+  });
+
+  document.getElementById('openInvite').addEventListener('click', () => {
+    app.classList.add('show');
+
+    setTimeout(() => {
+      setupScratch();
+    }, 80);
+
+    document.getElementById('invitation').scrollIntoView({
+      behavior:'smooth'
+    });
+  });
+
+  // Ceremony: 16 December 2026, 7 PM IST.
+  const target = new Date('2026-12-16T19:00:00+05:30').getTime();
+
+  function tick() {
+    let diff = target - Date.now();
+
+    if (diff <= 0) {
+      ['days','hours','minutes','seconds'].forEach(id => {
+        document.getElementById(id).textContent = '0';
+      });
+      return;
+    }
+
+    const vals = {
+      days:Math.floor(diff / 86400000),
+      hours:Math.floor(diff % 86400000 / 3600000),
+      minutes:Math.floor(diff % 3600000 / 60000),
+      seconds:Math.floor(diff % 60000 / 1000)
+    };
+
+    Object.entries(vals).forEach(([id,value]) => {
+      document.getElementById(id).textContent =
+        String(value).padStart(2,'0');
+    });
+  }
+
+  tick();
+  setInterval(tick,1000);
+
+  // Scratch-off canvas.
+  const canvas = document.getElementById('scratch');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+  let erased = false;
+
+  function setupScratch() {
+    const r = canvas.getBoundingClientRect();
+
+    if (!r.width || !r.height) return;
+
+    const dpr = Math.max(1,window.devicePixelRatio || 1);
+
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    const g = ctx.createLinearGradient(0,0,r.width,r.height);
+    g.addColorStop(0,'#c9a66b');
+    g.addColorStop(.5,'#f0dba9');
+    g.addColorStop(1,'#b98d53');
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,r.width,r.height);
+
+    ctx.fillStyle = '#70404a';
+    ctx.font = '16px Hind, sans-serif';
+    ctx.textAlign = 'center';
+
+    ctx.fillText(
+      currentLang === 'hi' ? 'यहाँ स्क्रैच करें' : 'SCRATCH HERE ✧',
+      r.width / 2,
+      r.height / 2 + 6
+    );
+
+    ctx.globalCompositeOperation = 'destination-out';
+    erased = false;
+  }
+
+  function point(e) {
+    const r = canvas.getBoundingClientRect();
+
+    return {
+      x:e.clientX-r.left,
+      y:e.clientY-r.top
+    };
+  }
+
+  canvas.addEventListener('pointerdown',e => {
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+
+    const p = point(e);
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,19,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  canvas.addEventListener('pointermove',e => {
+    if (!drawing) return;
+
+    const p = point(e);
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,21,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  function stopScratch() {
+    drawing = false;
+
+    if (erased) return;
+
+    const data = ctx.getImageData(
+      0,0,canvas.width,canvas.height
+    ).data;
+
+    let clear = 0;
+
+    for (let i=3;i<data.length;i+=4) {
+      if (data[i] < 80) clear++;
+    }
+
+    if (clear/(data.length/4) > .42) {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      erased = true;
+    }
+  }
+
+  canvas.addEventListener('pointerup',stopScratch);
+  canvas.addEventListener('pointercancel',stopScratch);
+
+  window.addEventListener('resize',() => {
+    if (!erased) setupScratch();
+  });
+
+  setupScratch();
+
+  // Add event to visitor's calendar.
+  document.getElementById('calendarBtn').addEventListener('click',() => {
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Bhanvika//Annaprashan Invitation//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:bhanvika-annaprashan-20261216@invitation',
+      'DTSTAMP:20261207T000000Z',
+      'DTSTART:20261216T133000Z',
+      'SUMMARY:Bhanvika’s Annaprashan Ceremony',
+      'LOCATION:Sai Mandapam Vivah Bhawan, Near Jogsar Thana, beside Mangalam Cement Hardware',
+      'DESCRIPTION:Join Bhawna and Ankit to celebrate Bhanvika’s Annaprashan. 7:00 PM onwards.',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], {
+      type:'text/calendar;charset=utf-8'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+
+    a.href = url;
+    a.download = 'Bhanvika-Annaprashan-16-Dec-2026.ics';
+    a.click();
+
+    URL.revokeObjectURL(url);
+  });
+
+  // Optional background music.
+  const audio = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+
+  audio.addEventListener('canplay',() => {
+    musicBtn.classList.add('ready');
+  });
+
+  audio.addEventListener('error',() => {
+    musicBtn.classList.remove('ready');
+  });
+
+  musicBtn.addEventListener('click',async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        musicBtn.textContent = 'Ⅱ';
+      } catch(e) {
+        musicBtn.textContent = '♫';
+      }
+    } else {
+      audio.pause();
+      musicBtn.textContent = '♫';
+    }
+  });
+</script>
+</body>
+</html>

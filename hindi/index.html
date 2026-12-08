@@ -583,7 +583,7 @@
         <div class="scratch-under">
           <span data-en="Save the date" data-hi="शुभ तिथि">Save the date</span>
           <strong data-en="16 December 2026" data-hi="16 दिसंबर 2026">16 December 2026</strong>
-          <span data-en="7:00 PM onwards" data-hi="शाम 7:00 बजे से">7:00 PM onwards</span>
+          <span data-en="6:00 PM onwards" data-hi="शाम 6:00 बजे से">6:00 PM onwards</span>
         </div>
         <canvas id="scratch" aria-label="Scratch to reveal the date"></canvas>
       </div>
@@ -640,9 +640,9 @@
 
         <div class="detail-label" data-en="Time" data-hi="समय">Time</div>
         <div class="detail-value"
-             data-en="7:00 PM onwards"
-             data-hi="शाम 7:00 बजे से">
-          7:00 PM onwards
+             data-en="6:00 PM onwards"
+             data-hi="शाम 6:00 बजे से">
+          6:00 PM onwards
         </div>
 
         <div class="detail-label" data-en="Venue" data-hi="स्थान">Venue</div>
@@ -753,8 +753,8 @@
     });
   });
 
-  // Ceremony: 16 December 2026, 7 PM IST.
-  const target = new Date('2026-12-16T19:00:00+05:30').getTime();
+  // Ceremony: 16 December 2026, 6 PM IST.
+  const target = new Date('2026-12-16T18:00:00+05:30').getTime();
 
   function tick() {
     let diff = target - Date.now();
@@ -894,7 +894,7 @@
       'DTSTART:20261216T133000Z',
       'SUMMARY:Bhanvika’s Annaprashan Ceremony',
       'LOCATION:Sai Mandapam Vivah Bhawan, Near Jogsar Thana, beside Mangalam Cement Hardware',
-      'DESCRIPTION:Join Bhawna and Ankit to celebrate Bhanvika’s Annaprashan. 7:00 PM onwards.',
+      'DESCRIPTION:Join Bhawna and Ankit to celebrate Bhanvika’s Annaprashan. 6:00 PM onwards.',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');

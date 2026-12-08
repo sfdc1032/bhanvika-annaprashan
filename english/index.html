@@ -429,20 +429,23 @@
     }
 
     .music-btn {
-      display:none;
-      position:fixed;
-      right:15px;
-      bottom:16px;
-      z-index:6;
-      border:0;
-      border-radius:50%;
-      width:48px;
-      height:48px;
-      background:var(--wine);
-      color:#fff;
-      font-size:19px;
-      box-shadow:0 4px 18px #0002;
-    }
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:fixed;
+    right:15px;
+    bottom:16px;
+    z-index:9999;
+    border:0;
+    border-radius:50%;
+    width:48px;
+    height:48px;
+    background:var(--wine);
+    color:#fff;
+    font-size:19px;
+    box-shadow:0 4px 18px #0002;
+    cursor:pointer;
+   }
 
     .music-btn.ready { display:block; }
 
@@ -709,8 +712,14 @@
   </div>
 </main>
 
-<audio id="bgMusic" src="../assets/music.mp3" loop preload="none"></audio>
-<button class="music-btn" id="musicBtn" aria-label="Play background music">♫</button>
+<audio id="bgMusic"
+       src="../assets/music.mp3"
+       loop
+       autoplay
+       preload="auto"></audio>
+
+<button class="music-btn" id="musicBtn"
+        aria-label="Play background music">♫</button>
 
 <script>
   // CHANGE THIS SETTING FOR EACH VERSION:
@@ -913,31 +922,51 @@
     URL.revokeObjectURL(url);
   });
 
-  // Optional background music.
-  const audio = document.getElementById('bgMusic');
-  const musicBtn = document.getElementById('musicBtn');
+// Background music
+const audio = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
 
-  audio.addEventListener('canplay',() => {
-    musicBtn.classList.add('ready');
-  });
+// Always show the music button
+musicBtn.classList.add('ready');
 
-  audio.addEventListener('error',() => {
-    musicBtn.classList.remove('ready');
-  });
+function updateMusicButton() {
+    musicBtn.textContent = audio.paused ? '♫' : 'Ⅱ';
+    musicBtn.setAttribute(
+        'aria-label',
+        audio.paused ? 'Play background music' : 'Pause background music'
+    );
+}
 
-  musicBtn.addEventListener('click',async () => {
-    if (audio.paused) {
-      try {
+// Attempt automatic playback
+async function startMusic() {
+    try {
         await audio.play();
-        musicBtn.textContent = 'Ⅱ';
-      } catch(e) {
-        musicBtn.textContent = '♫';
-      }
-    } else {
-      audio.pause();
-      musicBtn.textContent = '♫';
+    } catch (error) {
+        console.log('Autoplay blocked. Visitor can start music manually.');
     }
-  });
+    updateMusicButton();
+}
+
+// Play or pause when visitor taps the button
+musicBtn.addEventListener('click', async () => {
+    if (audio.paused) {
+        try {
+            await audio.play();
+        } catch (error) {
+            console.error('Music playback failed:', error);
+        }
+    } else {
+        audio.pause();
+    }
+
+    updateMusicButton();
+});
+
+audio.addEventListener('play', updateMusicButton);
+audio.addEventListener('pause', updateMusicButton);
+
+// Start attempting playback when the page loads
+startMusic();
 </script>
 </body>
 </html>

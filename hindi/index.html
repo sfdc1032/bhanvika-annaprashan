@@ -747,17 +747,30 @@
     applyLanguage(currentLang === 'en' ? 'hi' : 'en');
   });
 
-  document.getElementById('openInvite').addEventListener('click', () => {
+
+document.getElementById('openInvite').addEventListener('click', async () => {
     app.classList.add('show');
 
+    // Start background music when the visitor opens the invitation
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    try {
+        await audio.play();
+        musicBtn.textContent = 'Ⅱ';
+    } catch (error) {
+        console.log('Music playback failed:', error);
+        musicBtn.textContent = '♫';
+    }
+
     setTimeout(() => {
-      setupScratch();
+        setupScratch();
     }, 80);
 
     document.getElementById('invitation').scrollIntoView({
-      behavior:'smooth'
+        behavior: 'smooth'
     });
-  });
+});
 
   // Ceremony: 16 December 2026, 6 PM IST.
   const target = new Date('2026-12-16T18:00:00+05:30').getTime();

@@ -524,7 +524,16 @@
     html[lang="hi"] #welcome h1, html[lang="hi"] #thankYou h1 { line-height:1.35; }
     #welcome .welcome-message { font-size:18px; line-height:1.48; margin:10px 0; }
     #welcome .event-date, #thankYou .event-date { font-size:20px; line-height:1.35; margin:8px 0; color:var(--wine); }
-    #welcome .welcome-actions { margin-top:16px; gap:10px; }
+    #welcome .welcome-actions { margin-top:16px; gap:10px; max-width:280px; }
+    #welcome .welcome-actions .open-btn {
+      background:#7b344b; color:#fff; border:1px solid #7b344b;
+      box-shadow:none; font-weight:500; padding:12px 16px;
+    }
+    #welcome .welcome-actions .open-btn:hover { background:var(--wine-dark); }
+    #welcome .welcome-actions .open-btn.secondary {
+      background:transparent; color:#7b344b; border:1px solid #7b344b;
+    }
+    #welcome .welcome-actions .open-btn.secondary:hover { background:var(--blush); }
     .welcome-actions .open-btn { padding:11px 12px; font-size:16px; line-height:1.35; letter-spacing:0; }
     #thankYou .thanks-copy { font-size:18px; line-height:1.55; }
     @media (max-width:600px) {
@@ -571,8 +580,8 @@
       <div class="event-status" data-en="Celebration Concluded" data-hi="समारोह संपन्न">Celebration Concluded</div>
       <p class="welcome-message hindi" data-en="The celebration may have ended, but the love, blessings and beautiful memories will stay with us forever." data-hi="समारोह संपन्न हो गया, लेकिन आपका स्नेह, आशीर्वाद और इस दिन की मधुर स्मृतियाँ सदैव हमारे हृदय में रहेंगी।">The celebration may have ended, but the love, blessings and beautiful memories will stay with us forever.</p>
       <div class="welcome-actions">
-        <button type="button" class="open-btn hindi" data-page="thankYou"><span class="red-heart" aria-hidden="true">♥</span> <span data-en="A Heartfelt Thank You" data-hi="हृदय से आभार">A Heartfelt Thank You</span></button>
-        <button type="button" class="open-btn secondary hindi" data-page="originalCover" data-en="✉ View Original Invitation" data-hi="✉ मूल निमंत्रण देखें">✉ View Original Invitation</button>
+        <button type="button" class="open-btn hindi" data-page="thankYou"><span data-en="View Thank You Message ❤️" data-hi="आभार संदेश देखें ❤️">View Thank You Message ❤️</span></button>
+        <button type="button" class="open-btn secondary hindi" data-page="originalCover" data-en="View Original Invitation ✨" data-hi="मूल निमंत्रण देखें ✨">View Original Invitation ✨</button>
       </div>
       <div class="welcome-tools"><button type="button" class="lang" data-lang-toggle>हिन्दी में देखें</button>
         <div class="music-slot"><button class="music-btn" id="musicBtn"
@@ -604,7 +613,7 @@
       <p class="parents-sign" data-en="Bhawna & Ankit" data-hi="भावना एवं अंकित">Bhawna &amp; Ankit</p>
       <p class="thanks-note" data-en="Proud Parents of Bhanvika" data-hi="भान्विका के गौरवान्वित माता-पिता">Proud Parents of Bhanvika</p>
       <div class="welcome-actions">
-        <button type="button" class="open-btn secondary hindi" data-page="originalCover" data-en="✉ View Original Invitation" data-hi="✉ मूल निमंत्रण देखें">✉ View Original Invitation</button>
+        <button type="button" class="open-btn secondary hindi" data-page="originalCover" data-en="View Original Invitation ✨" data-hi="मूल निमंत्रण देखें ✨">View Original Invitation ✨</button>
         <button type="button" class="lang" data-page="welcome" data-en="Back to welcome" data-hi="मुख्य पृष्ठ पर लौटें">Back to welcome</button>
       </div>
     </div>
@@ -766,7 +775,7 @@
 
       <h3 data-en="Celebration Concluded" data-hi="समारोह संपन्न">Celebration Concluded</h3>
       <p class="hindi archive-message" data-en="16 December 2026 — A precious milestone, a memory forever." data-hi="16 दिसंबर 2026 — एक अनमोल पल, जीवनभर की स्मृति।">16 December 2026 — A precious milestone, a memory forever.</p>
-      <button type="button" class="open-btn hindi" data-page="thankYou"><span class="red-heart" aria-hidden="true">♥</span> <span data-en="A Heartfelt Thank You" data-hi="हृदय से आभार">A Heartfelt Thank You</span></button>
+      <button type="button" class="open-btn hindi" data-page="thankYou"><span data-en="View Thank You Message ❤️" data-hi="आभार संदेश देखें ❤️">View Thank You Message ❤️</span></button>
     </section>
 
     <section class="section details">

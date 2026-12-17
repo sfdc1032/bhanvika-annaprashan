@@ -536,6 +536,24 @@
       #thankYou .archive-nav { margin-bottom:14px; }
       #thankYou .photo-frame { margin:15px auto 20px; width:min(65vw,230px); }
     }
+
+    /* Welcome screen only: centre language control, music at lower right. */
+    #welcome .welcome-tools {
+      display:grid;
+      grid-template-columns:38px minmax(0,1fr) 38px;
+      align-items:center;
+      gap:8px;
+      width:100%;
+    }
+    #welcome .welcome-tools > .lang {
+      grid-column:2;
+      justify-self:center;
+      max-width:100%;
+    }
+    #welcome .welcome-tools > .music-slot {
+      grid-column:3;
+      justify-self:end;
+    }
   </style>
 </head>
 

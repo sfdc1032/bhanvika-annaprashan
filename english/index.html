@@ -1,15 +1,15 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#7b344b">
-  <meta name="description" content="Join us to celebrate Bhanvika's Annaprashan — 16 December 2026, 6 PM onwards.">
+  <meta name="description" content="Bhanvika’s Annaprashan — 16 December 2026. With heartfelt gratitude, revisit the original invitation and cherish the memories.">
   <meta property="og:title" content="Bhanvika's Annaprashan | 16 December 2026">
-  <meta property="og:description" content="With the blessings of Shri Manoj Keshri & Family, join us for Bhanvika's Annaprashan.">
+  <meta property="og:description" content="Thank you for your love and blessings. Revisit Bhanvika’s original invitation and read our heartfelt thank-you.">
   <meta property="og:image" content="https://sfdc1032.github.io/bhanvika-annaprashan/assets/og-image.jpg">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sfdc1032.github.io/bhanvika-annaprashan/english/">
   <title>Bhanvika's Annaprashan | 16 December 2026</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,12 +147,9 @@
       margin-top:17px!important;
     }
 
-    #invitation { display:none; }
-    .show #invitation {
-      display:block;
+    #invitation:not([hidden]), #thankYou:not([hidden]), #originalCover:not([hidden]) {
       animation:fadeIn .8s ease both;
     }
-    .show .cover { display:none; }
 
     @keyframes fadeIn {
       from { opacity:0;transform:translateY(12px); }
@@ -469,14 +466,92 @@
         transition:none!important;
       }
     }
+
+    /* Post-event navigation and keepsake pages */
+    [hidden] { display:none !important; }
+    #welcome .cover-card, #thankYou .cover-card { width:min(100%,520px); }
+    .welcome-actions { display:grid; gap:12px; margin:23px auto 0; max-width:330px; }
+    .welcome-actions .open-btn { width:100%; }
+    .open-btn.secondary { background:transparent; border:1px solid var(--gold); color:var(--wine); box-shadow:none; }
+    .open-btn.secondary:hover { background:var(--blush); }
+    .event-status { display:inline-block; color:var(--wine); border:1px solid #d8bd91; border-radius:999px; background:#fffaf2; padding:7px 16px; font:500 15px Hind,sans-serif; margin:10px 0; }
+    .event-date { color:var(--wine); font:500 20px 'Playfair Display',serif; }
+    .welcome-lang { margin-top:22px; }
+    .archive-nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .topbar { justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    #thankYou { min-height:100svh; }
+    #thankYou .cover-card { padding-bottom:30px; }
+    #thankYou .photo-frame { width:min(58vw,230px); margin:24px auto; }
+    #thankYou .thanks-copy { font-size:19px; line-height:1.65; margin:16px 0; color:var(--ink); }
+    #thankYou .parents-sign { color:var(--wine); font:500 25px 'Playfair Display',serif; margin:7px 0; }
+    #thankYou .thanks-note { font:15px Hind,sans-serif; color:var(--muted); }
+    #welcome .welcome-message { line-height:1.55; }
+    .archive-message { margin:15px auto; color:var(--muted); }
+    html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3,
+    html[lang="hi"] .parents-sign, html[lang="hi"] .event-date { font-family:Hind,sans-serif; line-height:1.3; }
+    html[lang="hi"] .eyebrow { letter-spacing:normal; }
+    .section .event-status { font-size:18px; }
+    .music-btn.ready { display:flex; }
   </style>
 </head>
 
 <body>
 <main id="app">
 
-  <section class="cover" aria-label="Invitation envelope">
+  <!-- New post-event welcome screen -->
+  <section class="cover" id="welcome" aria-label="Welcome">
     <div class="cover-card">
+      <div class="eyebrow" data-en="A celebration of love, blessings & memories" data-hi="स्नेह, आशीर्वाद और मधुर स्मृतियों का उत्सव">A celebration of love, blessings &amp; memories</div>
+      <div class="om">ॐ</div>
+      <h1><span data-en="Bhanvika’s" data-hi="भान्विका का">Bhanvika’s</span><br><span data-en="Annaprashan" data-hi="अन्नप्राशन">Annaprashan</span></h1>
+      <div class="ornament">❀ ─── ❀ ─── ❀</div>
+      <p class="event-date" data-en="16 December 2026" data-hi="16 दिसंबर 2026">16 December 2026</p>
+      <div class="event-status" data-en="Celebration Concluded" data-hi="समारोह संपन्न">Celebration Concluded</div>
+      <p class="welcome-message hindi" data-en="The celebration may have ended, but the love, blessings and beautiful memories will stay with us forever." data-hi="समारोह संपन्न हो गया, लेकिन आपका स्नेह, आशीर्वाद और इस दिन की मधुर स्मृतियाँ सदैव हमारे हृदय में रहेंगी।">The celebration may have ended, but the love, blessings and beautiful memories will stay with us forever.</p>
+      <div class="welcome-actions">
+        <button type="button" class="open-btn hindi" data-page="thankYou" data-en="♡ A Heartfelt Thank You" data-hi="♡ हृदय से आभार">♡ A Heartfelt Thank You</button>
+        <button type="button" class="open-btn secondary hindi" data-page="originalCover" data-en="✉ View Original Invitation" data-hi="✉ मूल निमंत्रण देखें">✉ View Original Invitation</button>
+      </div>
+      <button type="button" class="lang welcome-lang" data-lang-toggle>हिन्दी में देखें</button>
+    </div>
+  </section>
+
+  <!-- Thank-you page -->
+  <section class="cover" id="thankYou" hidden aria-label="Thank you">
+    <div class="cover-card">
+      <div class="archive-nav">
+        <button type="button" class="lang" data-page="welcome" data-en="← Back" data-hi="← वापस">← Back</button>
+        <button type="button" class="lang" data-lang-toggle>हिन्दी में देखें</button>
+      </div>
+      <div class="eyebrow" data-en="A beautiful celebration, a lifetime of memories" data-hi="एक सुंदर उत्सव, जीवनभर की मधुर स्मृतियाँ">A beautiful celebration, a lifetime of memories</div>
+      <div class="om">ॐ</div>
+      <h1 data-en="Thank You! ♡" data-hi="हृदय से आभार! ♡">Thank You! ♡</h1>
+      <p class="event-date" data-en="Bhanvika’s Annaprashan" data-hi="भान्विका का अन्नप्राशन">Bhanvika’s Annaprashan</p>
+      <div class="event-status" data-en="16 December 2026 · Celebration Concluded" data-hi="16 दिसंबर 2026 · समारोह संपन्न">16 December 2026 · Celebration Concluded</div>
+      <div class="photo-frame"><img src="../assets/bhanvika.jpg" alt="Bhanvika"></div>
+      <p class="thanks-copy hindi" data-en="Our little princess has taken her first taste of rice, and our hearts are filled with joy and gratitude." data-hi="हमारी नन्ही परी ने जीवन का प्रथम अन्न ग्रहण किया और हमारा हृदय आनंद एवं कृतज्ञता से भर गया।">Our little princess has taken her first taste of rice, and our hearts are filled with joy and gratitude.</p>
+      <p class="thanks-copy hindi" data-en="A heartfelt thank you to everyone who joined us and made this special occasion even more memorable with their presence, love and blessings." data-hi="इस शुभ अवसर पर पधारकर अपने स्नेह, आशीर्वाद एवं उपस्थिति से हमारे इस विशेष दिन को अविस्मरणीय बनाने के लिए आप सभी का हृदय से आभार।">A heartfelt thank you to everyone who joined us and made this special occasion even more memorable with their presence, love and blessings.</p>
+      <p class="thanks-copy hindi" data-en="To those who couldn’t join us in person, your love, warm wishes and blessings mean just as much to us." data-hi="जो इस अवसर पर उपस्थित नहीं हो सके, उनका स्नेह, शुभकामनाएँ और आशीर्वाद भी हमारे लिए उतने ही अनमोल हैं।">To those who couldn’t join us in person, your love, warm wishes and blessings mean just as much to us.</p>
+      <p class="thanks-copy hindi" data-en="Thank you for being a part of Bhanvika’s beautiful journey." data-hi="भान्विका के जीवन की इस सुंदर यात्रा का हिस्सा बनने के लिए आप सभी का हार्दिक धन्यवाद।">Thank you for being a part of Bhanvika’s beautiful journey.</p>
+      <div class="ornament">✧ ❀ ✧</div>
+      <p class="thanks-note" data-en="With love and gratitude," data-hi="सप्रेम एवं आभार सहित,">With love and gratitude,</p>
+      <p class="parents-sign" data-en="Bhawna & Ankit" data-hi="भावना एवं अंकित">Bhawna &amp; Ankit</p>
+      <p class="thanks-note" data-en="Proud Parents of Bhanvika" data-hi="भान्विका के गौरवान्वित माता-पिता">Proud Parents of Bhanvika</p>
+      <div class="welcome-actions">
+        <button type="button" class="open-btn secondary hindi" data-page="originalCover" data-en="✉ View Original Invitation" data-hi="✉ मूल निमंत्रण देखें">✉ View Original Invitation</button>
+        <button type="button" class="lang" data-page="welcome" data-en="Back to welcome" data-hi="मुख्य पृष्ठ पर लौटें">Back to welcome</button>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="cover" id="originalCover" hidden aria-label="Original invitation envelope">
+    <div class="cover-card">
+      <div class="archive-nav">
+        <button type="button" class="lang" data-page="welcome" data-en="← Back" data-hi="← वापस">← Back</button>
+        <button type="button" class="lang" data-lang-toggle>हिन्दी में देखें</button>
+      </div>
       <div class="eyebrow" data-en="A little celebration of love" data-hi="प्रेम और खुशियों का उत्सव">A little celebration of love</div>
       <div class="om">ॐ</div>
 
@@ -484,7 +559,7 @@
 
       <h1>
         <span data-en="Bhanvika's"
-              data-hi="भान्विका">
+              data-hi="भान्विका का">
               Bhanvika's
         </span>
      <br>
@@ -494,7 +569,7 @@
         </span>
       </h1>
 
-      <p class="hindi" data-en="The First Taste of Rice" data-hi="अन्नप्राशन संस्कार">The First Taste of Rice</p>
+      <p class="hindi" data-en="The First Taste of Rice" data-hi="अन्न का प्रथम स्वाद">The First Taste of Rice</p>
 
       <div class="seal">❀</div>
 
@@ -510,12 +585,11 @@
     </div>
   </section>
 
-  <div id="invitation">
+  <div id="invitation" hidden>
 
     <div class="topbar">
-      <button class="lang" id="langToggle" aria-label="Switch language">
-        हिन्दी में देखें
-      </button>
+      <button type="button" class="lang" data-page="welcome" data-en="← Back" data-hi="← वापस">← Back</button>
+      <button type="button" class="lang" data-lang-toggle aria-label="Switch language">हिन्दी में देखें</button>
     </div>
 
     <section class="hero">
@@ -622,28 +696,9 @@
     <section class="section">
       <div class="ornament">✧ ❀ ✧</div>
 
-      <h3 data-en="The celebration begins in" data-hi="समारोह शुरू होने में शेष समय">
-        The celebration begins in
-      </h3>
-
-      <div class="countdown" aria-live="polite">
-        <div class="timebox">
-          <b id="days">--</b>
-          <span data-en="Days" data-hi="दिन">Days</span>
-        </div>
-        <div class="timebox">
-          <b id="hours">--</b>
-          <span data-en="Hours" data-hi="घंटे">Hours</span>
-        </div>
-        <div class="timebox">
-          <b id="minutes">--</b>
-          <span data-en="Minutes" data-hi="मिनट">Minutes</span>
-        </div>
-        <div class="timebox">
-          <b id="seconds">--</b>
-          <span data-en="Seconds" data-hi="सेकंड">Seconds</span>
-        </div>
-      </div>
+      <h3 data-en="Celebration Concluded" data-hi="समारोह संपन्न">Celebration Concluded</h3>
+      <p class="hindi archive-message" data-en="16 December 2026 — A precious milestone, a memory forever." data-hi="16 दिसंबर 2026 — एक अनमोल पल, जीवनभर की स्मृति।">16 December 2026 — A precious milestone, a memory forever.</p>
+      <button type="button" class="open-btn hindi" data-page="thankYou" data-en="♡ A Heartfelt Thank You" data-hi="♡ हृदय से आभार">♡ A Heartfelt Thank You</button>
     </section>
 
     <section class="section details">
@@ -755,7 +810,7 @@
   const DEFAULT_LANG = 'en';
 
   const app = document.getElementById('app');
-  const langToggle = document.getElementById('langToggle');
+  const langToggles = document.querySelectorAll('[data-lang-toggle]');
   let currentLang = DEFAULT_LANG;
 
   function applyLanguage(lang) {
@@ -765,71 +820,53 @@
       el.textContent = el.dataset[lang];
     });
 
-    langToggle.textContent =
-      lang === 'en' ? 'हिन्दी में देखें' : 'View in English';
+    langToggles.forEach(button => {
+      button.textContent = lang === 'en' ? 'हिन्दी में देखें' : 'View in English';
+    });
 
     document.documentElement.lang = lang;
+    updateMusicButton();
   }
 
-  applyLanguage(DEFAULT_LANG);
+  // Navigate without reloading the page or interrupting background music.
+  const pageIds = ['welcome', 'thankYou', 'originalCover', 'invitation'];
+  let currentPage = 'welcome';
+  let scratchReady = false;
+  let entered = false;
 
-  langToggle.addEventListener('click', () => {
-    applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+  function showPage(page) {
+    if (!pageIds.includes(page)) return;
+    currentPage = page;
+    pageIds.forEach(id => {
+      document.getElementById(id).hidden = id !== page;
+    });
+    window.scrollTo({top:0, behavior:'instant'});
+    if (page === 'invitation' && !scratchReady) {
+      setupScratch();
+      scratchReady = true;
+    }
+  }
+
+  document.querySelectorAll('[data-page]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!entered && currentPage === 'welcome' && button.dataset.page !== 'welcome') {
+        entered = true;
+        if (!musicTouched) startMusic();
+      }
+      showPage(button.dataset.page);
+    });
   });
 
-  
-document.getElementById('openInvite').addEventListener('click', async () => {
-    app.classList.add('show');
-
-    // Start background music when the visitor opens the invitation
-    const audio = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-
-    try {
-        await audio.play();
-        musicBtn.textContent = 'Ⅱ';
-    } catch (error) {
-        console.log('Music playback failed:', error);
-        musicBtn.textContent = '♫';
-    }
-
-    setTimeout(() => {
-        setupScratch();
-    }, 80);
-
-    document.getElementById('invitation').scrollIntoView({
-        behavior: 'smooth'
+  langToggles.forEach(button => {
+    button.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+      if (currentPage === 'invitation' && !erased) setupScratch();
     });
-});
+  });
 
-  // Ceremony: 16 December 2026, 6 PM IST.
-  const target = new Date('2026-12-16T18:00:00+05:30').getTime();
-
-  function tick() {
-    let diff = target - Date.now();
-
-    if (diff <= 0) {
-      ['days','hours','minutes','seconds'].forEach(id => {
-        document.getElementById(id).textContent = '0';
-      });
-      return;
-    }
-
-    const vals = {
-      days:Math.floor(diff / 86400000),
-      hours:Math.floor(diff % 86400000 / 3600000),
-      minutes:Math.floor(diff % 3600000 / 60000),
-      seconds:Math.floor(diff % 60000 / 1000)
-    };
-
-    Object.entries(vals).forEach(([id,value]) => {
-      document.getElementById(id).textContent =
-        String(value).padStart(2,'0');
-    });
-  }
-
-  tick();
-  setInterval(tick,1000);
+  document.getElementById('openInvite').addEventListener('click', () => {
+    showPage('invitation');
+  });
 
   // Scratch-off canvas.
   const canvas = document.getElementById('scratch');
@@ -925,10 +962,8 @@ document.getElementById('openInvite').addEventListener('click', async () => {
   canvas.addEventListener('pointercancel',stopScratch);
 
   window.addEventListener('resize',() => {
-    if (!erased) setupScratch();
+    if (currentPage === 'invitation' && !erased) setupScratch();
   });
-
-  setupScratch();
 
   // Add event to visitor's calendar.
   document.getElementById('calendarBtn').addEventListener('click',() => {
@@ -940,7 +975,7 @@ document.getElementById('openInvite').addEventListener('click', async () => {
       'BEGIN:VEVENT',
       'UID:bhanvika-annaprashan-20261216@invitation',
       'DTSTAMP:20261207T000000Z',
-      'DTSTART:20261216T133000Z',
+      'DTSTART:20261216T123000Z',
       'SUMMARY:Bhanvika’s Annaprashan Ceremony',
       'LOCATION:Sai Mandapam Vivah Bhawan, Near Jogsar Thana, beside Mangalam Cement Hardware',
       'DESCRIPTION:Join Bhawna and Ankit to celebrate Bhanvika’s Annaprashan. 6:00 PM onwards.',
@@ -965,6 +1000,7 @@ document.getElementById('openInvite').addEventListener('click', async () => {
 // Background music
 const audio = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
+let musicTouched = false;
 
 // Always show the music button
 musicBtn.classList.add('ready');
@@ -973,7 +1009,7 @@ function updateMusicButton() {
     musicBtn.textContent = audio.paused ? '♫' : 'Ⅱ';
     musicBtn.setAttribute(
         'aria-label',
-        audio.paused ? 'Play background music' : 'Pause background music'
+        currentLang === 'hi' ? (audio.paused ? 'संगीत चलाएँ' : 'संगीत रोकें') : (audio.paused ? 'Play background music' : 'Pause background music')
     );
 }
 
@@ -989,6 +1025,7 @@ async function startMusic() {
 
 // Play or pause when visitor taps the button
 musicBtn.addEventListener('click', async () => {
+    musicTouched = true;
     if (audio.paused) {
         try {
             await audio.play();
@@ -1005,7 +1042,9 @@ musicBtn.addEventListener('click', async () => {
 audio.addEventListener('play', updateMusicButton);
 audio.addEventListener('pause', updateMusicButton);
 
-// Start attempting playback when the page loads
+// Initialise language after all elements and music controls are ready.
+applyLanguage(DEFAULT_LANG);
+// Start attempting playback when the page loads.
 startMusic();
 </script>
 </body>

@@ -492,6 +492,50 @@
     html[lang="hi"] .eyebrow { letter-spacing:normal; }
     .section .event-status { font-size:18px; }
     .music-btn.ready { display:flex; }
+
+    /* Mobile polish for the post-event screens. */
+    .keepsake-divider {
+      display:flex; align-items:center; justify-content:center;
+      gap:10px; width:min(100%,220px); margin:12px auto;
+      color:var(--gold); letter-spacing:0; font-size:22px;
+      line-height:1; white-space:nowrap;
+    }
+    .keepsake-divider::before, .keepsake-divider::after {
+      content:""; height:1px; background:var(--gold); flex:1; min-width:0;
+    }
+    .red-heart { color:#d21e3b; display:inline-block; line-height:1; }
+    .open-btn .red-heart { color:#ff5268; font-size:1.17em; text-shadow:0 1px 1px #4c2637; vertical-align:middle; }
+    #thankYou h1 .red-heart { font-size:.8em; vertical-align:baseline; }
+    .thanks-event-date { font:500 16px Hind,sans-serif; color:var(--muted); margin-top:8px; }
+    #welcome .event-status, #thankYou .event-status {
+      padding:6px 14px; margin:6px 0 8px; line-height:1.35;
+      max-width:100%; font-size:14px; white-space:normal;
+    }
+    .welcome-tools { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:16px; }
+    .music-slot { flex:0 0 auto; display:flex; align-items:center; justify-content:center; }
+    .music-btn, .music-btn.ready {
+      position:static; inset:auto; display:flex; flex:0 0 auto;
+      width:38px; height:38px; font-size:17px; z-index:auto;
+    }
+    .archive-nav, .topbar { gap:8px; align-items:center; }
+    .archive-nav .lang, .topbar .lang { padding:7px 10px; font-size:13px; }
+    #welcome .cover-card, #thankYou .cover-card { padding-top:30px; padding-bottom:26px; }
+    #welcome h1, #thankYou h1 { font-size:clamp(30px,8.6vw,48px); line-height:1.13; margin:8px 0; }
+    html[lang="hi"] #welcome h1, html[lang="hi"] #thankYou h1 { line-height:1.35; }
+    #welcome .welcome-message { font-size:18px; line-height:1.48; margin:10px 0; }
+    #welcome .event-date, #thankYou .event-date { font-size:20px; line-height:1.35; margin:8px 0; color:var(--wine); }
+    #welcome .welcome-actions { margin-top:16px; gap:10px; }
+    .welcome-actions .open-btn { padding:11px 12px; font-size:16px; line-height:1.35; letter-spacing:0; }
+    #thankYou .thanks-copy { font-size:18px; line-height:1.55; }
+    @media (max-width:600px) {
+      #welcome, #thankYou { padding:18px 13px; }
+      #welcome .cover-card, #thankYou .cover-card { padding:22px 16px; }
+      #welcome .eyebrow, #thankYou .eyebrow { font-size:10px; letter-spacing:.14em; line-height:1.4; }
+      html[lang="hi"] #welcome .eyebrow, html[lang="hi"] #thankYou .eyebrow { letter-spacing:normal; font-size:12px; }
+      #welcome .om, #thankYou .om { font-size:25px; margin:6px 0; }
+      #thankYou .archive-nav { margin-bottom:14px; }
+      #thankYou .photo-frame { margin:15px auto 20px; width:min(65vw,230px); }
+    }
   </style>
 </head>
 
@@ -504,15 +548,17 @@
       <div class="eyebrow" data-en="A celebration of love, blessings & memories" data-hi="स्नेह, आशीर्वाद और मधुर स्मृतियों का उत्सव">A celebration of love, blessings &amp; memories</div>
       <div class="om">ॐ</div>
       <h1><span data-en="Bhanvika’s" data-hi="भान्विका का">Bhanvika’s</span><br><span data-en="Annaprashan" data-hi="अन्नप्राशन">Annaprashan</span></h1>
-      <div class="ornament">❀ ─── ❀ ─── ❀</div>
+      <div class="ornament keepsake-divider" aria-hidden="true"><span>❀</span></div>
       <p class="event-date" data-en="16 December 2026" data-hi="16 दिसंबर 2026">16 December 2026</p>
       <div class="event-status" data-en="Celebration Concluded" data-hi="समारोह संपन्न">Celebration Concluded</div>
       <p class="welcome-message hindi" data-en="The celebration may have ended, but the love, blessings and beautiful memories will stay with us forever." data-hi="समारोह संपन्न हो गया, लेकिन आपका स्नेह, आशीर्वाद और इस दिन की मधुर स्मृतियाँ सदैव हमारे हृदय में रहेंगी।">The celebration may have ended, but the love, blessings and beautiful memories will stay with us forever.</p>
       <div class="welcome-actions">
-        <button type="button" class="open-btn hindi" data-page="thankYou" data-en="♡ A Heartfelt Thank You" data-hi="♡ हृदय से आभार">♡ A Heartfelt Thank You</button>
+        <button type="button" class="open-btn hindi" data-page="thankYou"><span class="red-heart" aria-hidden="true">♥</span> <span data-en="A Heartfelt Thank You" data-hi="हृदय से आभार">A Heartfelt Thank You</span></button>
         <button type="button" class="open-btn secondary hindi" data-page="originalCover" data-en="✉ View Original Invitation" data-hi="✉ मूल निमंत्रण देखें">✉ View Original Invitation</button>
       </div>
-      <button type="button" class="lang welcome-lang" data-lang-toggle>हिन्दी में देखें</button>
+      <div class="welcome-tools"><button type="button" class="lang" data-lang-toggle>हिन्दी में देखें</button>
+        <div class="music-slot"><button class="music-btn" id="musicBtn"
+        aria-label="Play background music">♫</button></div></div>
     </div>
   </section>
 
@@ -522,12 +568,14 @@
       <div class="archive-nav">
         <button type="button" class="lang" data-page="welcome" data-en="← Back" data-hi="← वापस">← Back</button>
         <button type="button" class="lang" data-lang-toggle>हिन्दी में देखें</button>
+        <div class="music-slot"></div>
       </div>
       <div class="eyebrow" data-en="A beautiful celebration, a lifetime of memories" data-hi="एक सुंदर उत्सव, जीवनभर की मधुर स्मृतियाँ">A beautiful celebration, a lifetime of memories</div>
       <div class="om">ॐ</div>
-      <h1 data-en="Thank You! ♡" data-hi="हृदय से आभार! ♡">Thank You! ♡</h1>
+      <h1><span data-en="Thank You!" data-hi="हृदय से आभार!">Thank You!</span> <span class="red-heart" aria-hidden="true">♥</span></h1>
       <p class="event-date" data-en="Bhanvika’s Annaprashan" data-hi="भान्विका का अन्नप्राशन">Bhanvika’s Annaprashan</p>
-      <div class="event-status" data-en="16 December 2026 · Celebration Concluded" data-hi="16 दिसंबर 2026 · समारोह संपन्न">16 December 2026 · Celebration Concluded</div>
+      <div class="thanks-event-date" data-en="16 December 2026" data-hi="16 दिसंबर 2026">16 December 2026</div>
+      <div class="event-status" data-en="Celebration Concluded" data-hi="समारोह संपन्न">Celebration Concluded</div>
       <div class="photo-frame"><img src="../assets/bhanvika.jpg" alt="Bhanvika"></div>
       <p class="thanks-copy hindi" data-en="Our little princess has taken her first taste of rice, and our hearts are filled with joy and gratitude." data-hi="हमारी नन्ही परी ने जीवन का प्रथम अन्न ग्रहण किया और हमारा हृदय आनंद एवं कृतज्ञता से भर गया।">Our little princess has taken her first taste of rice, and our hearts are filled with joy and gratitude.</p>
       <p class="thanks-copy hindi" data-en="A heartfelt thank you to everyone who joined us and made this special occasion even more memorable with their presence, love and blessings." data-hi="इस शुभ अवसर पर पधारकर अपने स्नेह, आशीर्वाद एवं उपस्थिति से हमारे इस विशेष दिन को अविस्मरणीय बनाने के लिए आप सभी का हृदय से आभार।">A heartfelt thank you to everyone who joined us and made this special occasion even more memorable with their presence, love and blessings.</p>
@@ -551,6 +599,7 @@
       <div class="archive-nav">
         <button type="button" class="lang" data-page="welcome" data-en="← Back" data-hi="← वापस">← Back</button>
         <button type="button" class="lang" data-lang-toggle>हिन्दी में देखें</button>
+        <div class="music-slot"></div>
       </div>
       <div class="eyebrow" data-en="A little celebration of love" data-hi="प्रेम और खुशियों का उत्सव">A little celebration of love</div>
       <div class="om">ॐ</div>
@@ -590,6 +639,7 @@
     <div class="topbar">
       <button type="button" class="lang" data-page="welcome" data-en="← Back" data-hi="← वापस">← Back</button>
       <button type="button" class="lang" data-lang-toggle aria-label="Switch language">हिन्दी में देखें</button>
+      <div class="music-slot"></div>
     </div>
 
     <section class="hero">
@@ -698,7 +748,7 @@
 
       <h3 data-en="Celebration Concluded" data-hi="समारोह संपन्न">Celebration Concluded</h3>
       <p class="hindi archive-message" data-en="16 December 2026 — A precious milestone, a memory forever." data-hi="16 दिसंबर 2026 — एक अनमोल पल, जीवनभर की स्मृति।">16 December 2026 — A precious milestone, a memory forever.</p>
-      <button type="button" class="open-btn hindi" data-page="thankYou" data-en="♡ A Heartfelt Thank You" data-hi="♡ हृदय से आभार">♡ A Heartfelt Thank You</button>
+      <button type="button" class="open-btn hindi" data-page="thankYou"><span class="red-heart" aria-hidden="true">♥</span> <span data-en="A Heartfelt Thank You" data-hi="हृदय से आभार">A Heartfelt Thank You</span></button>
     </section>
 
     <section class="section details">
@@ -800,8 +850,7 @@
        autoplay
        preload="auto"></audio>
 
-<button class="music-btn" id="musicBtn"
-        aria-label="Play background music">♫</button>
+
 
 <script>
   // CHANGE THIS SETTING FOR EACH VERSION:
@@ -840,6 +889,7 @@
     pageIds.forEach(id => {
       document.getElementById(id).hidden = id !== page;
     });
+    document.getElementById(page).querySelector('.music-slot').appendChild(musicBtn);
     window.scrollTo({top:0, behavior:'instant'});
     if (page === 'invitation' && !scratchReady) {
       setupScratch();
